@@ -1,2 +1,1 @@
-# auto-py-to-exe-.exe
-A standalone pywebview desktop wrapper for auto-py-to-exe that runs without Google Chrome, with custom icon support and a local .temp build directory.
+auto-py-to-exe (pywebview) wraps auto-py-to-exe inside a native pywebview desktop window by running its Eel backend on a local dynamic port (mode=None), removing the dependency on Google Chrome. It supports custom icon.ico branding across the executable, title bar, and Windows taskbar, and configures <root>/.temp as the temporary PyInstaller build directory for reliable packaging.
