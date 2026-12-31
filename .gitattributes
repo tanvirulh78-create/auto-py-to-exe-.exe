@@ -1,0 +1,1 @@
+dist/auto-py-to-exe[[:space:]]onefile.exe filter=lfs diff=lfs merge=lfs -text
