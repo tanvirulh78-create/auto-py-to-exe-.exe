@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page Studio Handbook</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f131b;
+    color: #e8eef8;
+  }
+  header {
+    background: #1b2230;
+    border-bottom: 1px solid #2e394f;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header .brand {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .home-btn, .back-btn {
+    background: #232c3d;
+    color: #e8eef8;
+    border: 1px solid #384661;
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .home-btn:hover, .back-btn:hover {
+    background: #2e3a52;
+  }
+  main {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px 48px;
+  }
+  .index-view h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+  }
+  .index-view p {
+    margin: 0 0 20px;
+    color: #96a3b8;
+  }
+  .index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .index-item {
+    width: 100%;
+    text-align: left;
+    background: #1b2230;
+    color: #e8eef8;
+    border: 1px solid #2e394f;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .index-item:hover {
+    background: #232c3d;
+    border-color: #4f8cff;
+  }
+  .index-item .num {
+    color: #9ec2ff;
+    font-weight: 600;
+    min-width: 28px;
+  }
+  .page {
+    display: none;
+    background: #1b2230;
+    border: 1px solid #2e394f;
+    border-radius: 10px;
+    padding: 24px 28px;
+    line-height: 1.7;
+  }
+  .page.active {
+    display: block;
+  }
+  .page-bar {
+    margin-bottom: 16px;
+  }
+  .page h1 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    border-bottom: 1px solid #2e394f;
+    padding-bottom: 10px;
+  }
+  .content {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    white-space: normal;
+  }
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">Page Studio Handbook</div>
+    <button type="button" class="home-btn" onclick="showHome()">Home (Index)</button>
+  </header>
+  <main>
+    <section id="indexView" class="index-view">
+      <h1>Pages</h1>
+      <p>Select a page below to read its contents.</p>
+      <div class="index-list">
+        <button type="button" class="index-item" onclick="showPage(0)"><span class="num">1.</span><span class="title">About / Credits</span></button><button type="button" class="index-item" onclick="showPage(1)"><span class="num">2.</span><span class="title">After Packaging</span></button><button type="button" class="index-item" onclick="showPage(2)"><span class="num">3.</span><span class="title">Before Packaging</span></button><button type="button" class="index-item" onclick="showPage(3)"><span class="num">4.</span><span class="title">For Beginners</span></button><button type="button" class="index-item" onclick="showPage(4)"><span class="num">5.</span><span class="title">Modules</span></button><button type="button" class="index-item" onclick="showPage(5)"><span class="num">6.</span><span class="title">Zero-Chrome EXE Forge</span></button>
+      </div>
+    </section>
+    <section id="p0" class="page"><div class="page-bar"><button type="button" class="back-btn" onclick="showHome()">← Back to Index</button></div><h1>About / Credits</h1><div class='content'>auto-py-to-exe (pywebview Edition)<br>
+----------------------------------------<br>
+Original Creator: Brent Vollebregt (https://github.com/brentvollebregt/auto-py-to-exe)<br>
+Modified / Packaged by: MD. Tanvirul Haqur Tanvir<br>
+License: MIT License<br>
+Notes: Unofficial standalone pywebview wrapper build.</div></section><section id="p1" class="page"><div class="page-bar"><button type="button" class="back-btn" onclick="showHome()">← Back to Index</button></div><h1>After Packaging</h1><div class='content'># After Packaging<br>
+<br>
+## Goal<br>
+Understand how the built `.exe` behaves after PyInstaller bundling and how to troubleshoot runtime issues.<br>
+<br>
+## Key Runtime Realities<br>
+- **Frozen paths:** `--onefile` extracts bundled assets into a temporary runtime folder; avoid assuming `__file__` always equals your writable app folder.<br>
+- **Writable storage:** Keep user state (`pages_store.json`, exports, logs) in a writable directory rather than transient extraction paths.<br>
+- **Windows shell &amp; icon:** Apply `icon.ico` during build and set `AppUserModelID` so taskbar identity stays clean.<br>
+- **Network &amp; 403 limits:** Treat GitHub release-check `403` rate-limit errors as non-fatal so offline or restricted machines still launch.<br>
+- **Silent exits:** In `--noconsole` builds, inspect `faulthandler` dumps and log files when a window closes immediately.<br>
+- **First-run prompts:** Unsigned or freshly built `.exe` files may trigger occasional SmartScreen or antivirus checks.</div></section><section id="p2" class="page"><div class="page-bar"><button type="button" class="back-btn" onclick="showHome()">← Back to Index</button></div><h1>Before Packaging</h1><div class='content'># Before Packaging<br>
+<br>
+## Goal<br>
+Prepare the `auto-py-to-exe` (pywebview Edition) source tree so the app runs reliably before any `.exe` is built.<br>
+<br>
+## Core Checklist<br>
+- Use an isolated virtual environment with only required dependencies (`eel`, `pywebview`, `pyinstaller`, `tkinterdnd2`, `auto-py-to-exe`).<br>
+- Verify `main.py` starts `Eel` on a local port (`mode=None`) and renders inside a Chrome-free `pywebview` window.<br>
+- Confirm `icon.ico` exists and includes standard Windows sizes.<br>
+- Initialize `config.temporary_directory` to `&lt;root&gt;/.temp` to prevent `packaging.py` `NoneType` errors.<br>
+- Enable `faulthandler` / log output early so startup crashes are visible.<br>
+- Keep build and local artifacts (`dist/`, `build/`, `.temp/`, `__pycache__/`, `pages_store.json`) separated from source files.<br>
+<br>
+## Attribution Note<br>
+- Original Creator: Brent Vollebregt (`brentvollebregt/auto-py-to-exe`, MIT License)<br>
+- Modifier / Packager: `&lt;Your Name&gt;`</div></section><section id="p3" class="page"><div class="page-bar"><button type="button" class="back-btn" onclick="showHome()">← Back to Index</button></div><h1>For Beginners</h1><div class='content'>For Beginners<br>
+========================================<br>
+<br>
+How to use:<br>
+1. Open the app by running `py main.py` (or double-clicking the built .exe).<br>
+2. Wait until the window loads.<br>
+3. Click Browse and select your .py file.<br>
+4. Choose One File (easy to share) or One Directory (faster to test).<br>
+5. Click Convert and open the generated .exe to verify it works.<br>
+<br>
+For Beginners: run `py main.py` (or the built .exe), select your .py file via Browse, choose One File or One Directory, click Convert, and test the output .exe.</div></section><section id="p4" class="page"><div class="page-bar"><button type="button" class="back-btn" onclick="showHome()">← Back to Index</button></div><h1>Modules</h1><div class='content'># Modules<br>
+<br>
+## Overview<br>
+- **`auto-py-to-exe`**: Web-based GUI wrapper around `PyInstaller` for selecting options and builds.<br>
+- **`eel`**: Bridges Python backend calls with local web UI assets (`auto_py_to_exe/web`).<br>
+- **`pywebview`**: Hosts the local Eel UI in a native window without requiring Google Chrome.<br>
+- **`pyinstaller`**: Bundles Python code, hooks, data files, and icons into `--onedir` or `--onefile` builds.<br>
+- **`tkinterdnd2`**: Adds drag-and-drop file importing to Tkinter/Page Studio.<br>
+- **`faulthandler`**: Captures low-level crash traces when console output is hidden.<br>
+- **`ctypes` / Win32 API**: Supports Windows shell integrations such as `AppUserModelID`.<br>
+- **`json` &amp; `filedialog`**: Persists workspace pages (`pages_store.json`) and supports `Save As` exports.</div></section><section id="p5" class="page"><div class="page-bar"><button type="button" class="back-btn" onclick="showHome()">← Back to Index</button></div><h1>Zero-Chrome EXE Forge</h1><div class='content'>auto-py-to-exe (pywebview Edition) runs Eel on a local port (mode=None) inside a Chrome-free pywebview window, applies icon.ico with AppUserModelID, sets &lt;root&gt;/.temp as config.temporary_directory to fix the packaging.py NoneType error, treats GitHub 403 rate-limit warnings as non-fatal, and pairs with a tkinterdnd2 multi-page Page Studio.</div></section>
+  </main>
+  <script>
+    function showHome() {
+      document.getElementById("indexView").classList.remove("hidden");
+      document.querySelectorAll(".page").forEach((el) => el.classList.remove("active"));
+      window.scrollTo(0, 0);
+    }
+    function showPage(idx) {
+      document.getElementById("indexView").classList.add("hidden");
+      document.querySelectorAll(".page").forEach((el, i) => el.classList.toggle("active", i === idx));
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
